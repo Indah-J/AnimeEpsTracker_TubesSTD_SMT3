@@ -46,5 +46,28 @@ struct ListAnime {
 // ===== PROTOTIPE =====
 void createListAnime(ListAnime &L);
 void createListEpisode(ListEpisode &LE);
+void emptyListEpisode(ListEpisode &LE);
 
+// Parent
+AdrAnime createParent(InfoAnime x);
+void insertParent(ListAnime &L, AdrAnime P);
+void deleteParent(ListAnime &L, string judul);
+AdrAnime findParent(ListAnime L, string judul);
+void printParent(ListAnime L);
+
+// Child
+AdrEpisode createChild(InfoEpisode x);
+AdrEpisode findChildInList(ListEpisode LE, int nomor);   // fungsi bantu
+void insertChild(ListAnime &L, string judulAnime, AdrEpisode C);
+void deleteChild(ListAnime &L, string judulAnime, int nomor);
+AdrEpisode findChild(ListAnime L, string judulAnime, int nomor);
+void printChild(ListAnime L, string judulAnime);
+
+// Gabungan (wajib)
+void printAll(ListAnime L);
+
+// Fitur tambahan
+int countChild(ListAnime L, string judulAnime);
+void tandaiDitonton(ListAnime &L, string judulAnime, int nomor);
+void printProgress(ListAnime L, string judulAnime);
 #endif
