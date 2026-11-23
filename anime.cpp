@@ -40,6 +40,12 @@ AdrAnime findParent(ListAnime L, string judul) {
 
 // Insert last
 void insertParent(ListAnime &L, AdrAnime P) {
+    if (P->info.jumlahEpisode < 1) {
+        cout << "Total episode harus minimal 1. Anime gagal ditambahkan." << endl;
+        delete P;
+        return;
+    }
+
     // judul harus unik
     if (findParent(L, P->info.judul) != NULL) {
         cout << "Anime \"" << P->info.judul
@@ -137,6 +143,22 @@ void insertChild(ListAnime &L, string judulAnime, AdrEpisode C) {
     AdrAnime P = findParent(L, judulAnime);
     if (P == NULL) {
         cout << "Anime \"" << judulAnime << "\" tidak ditemukan. Episode gagal ditambahkan." << endl;
+        delete C;
+        return;
+    }
+
+     // nomor episode harus berada di rentang 1 sampai total episode anime
+    if (C->info.nomor < 1 || C->info.nomor > P->info.jumlahEpisode) {
+        cout << "Nomor episode tidak valid. \"" << judulAnime
+             << "\" hanya punya episode 1 sampai " << P->info.jumlahEpisode
+             << "." << endl;
+        delete C;
+        return;
+    }
+
+       // rating harus 0 sampai 10
+    if (C->info.rating < 0 || C->info.rating > 10) {
+        cout << "Rating tidak valid. Isi dengan angka 0 sampai 10." << endl;
         delete C;
         return;
     }
