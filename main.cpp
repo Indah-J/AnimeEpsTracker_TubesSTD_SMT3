@@ -1,4 +1,4 @@
-#include "anime-tracker.h"
+#include "anime.h"
 
 string gUsername = "saya";   // nama pengguna yang dipakai saat menulis review
 bool gHabis = false;         // menjadi true bila input sudah habis (misal Ctrl+D), agar tidak berputar terus

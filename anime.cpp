@@ -1,4 +1,4 @@
-#include "anime-tracker.h"
+#include "anime.h"
 
 // ======================= BAGIAN A : FUNGSI BANTU TEKS =======================
 

@@ -1,5 +1,5 @@
-#ifndef ANIME_TRACKER_H
-#define ANIME_TRACKER_H
+#ifndef ANIME_H
+#define ANIME_H
 
 #include <iostream>
 #include <string>
