@@ -1,9 +1,9 @@
-# AnimeEpsTracker_TubesSTD_SMT3
+# Anime Episode Tracker
 
-L (list parent)
- │
- ▼
-[Naruto|Action|220]──next──▶[AOT|Drama|87]──next──▶[Frieren|Fantasy|28]──▶/
-   │ child                      │ child                 │ child
-   ▼                            ▼                       ▼
-[Ep1|8.5|Sudah]──▶[Ep2..]──▶/  [Ep1..]──▶/              /  (belum punya child)
+Tugas Besar Struktur Data - **Multi Linked List (List to List)**, C++ konsol.
+
+| | |
+|---|---|
+| Parent | `Anime` (judul, genre, jumlah episode, dll) - double linked list |
+| Child 1 | `Episode` (season, nomor, judul, rating, ditonton) - double linked list terurut |
+| Child 2 | `Review` (username, skor 1-10, komentar) - single linked list |
