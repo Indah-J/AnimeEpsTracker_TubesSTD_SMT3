@@ -15,8 +15,20 @@ string kecil(string s) {
 
 // true bila "kata" ada di dalam "teks" (huruf besar/kecil dianggap sama)
 bool mengandung(string teks, string kata) {
-    return kecil(teks).find(kecil(kata)) != string::npos;
-}
+ teks = kecil(teks);
+    kata = kecil(kata);
+    int n = teks.length();
+    int m = kata.length();
+    for (int i = 0; i + m <= n; i++) {
+        int j = 0;
+        while (j < m && teks[i + j] == kata[j]) {
+            j++;
+        }
+        if (j == m) {
+            return true;
+        }
+    }
+    return false;}
 
 // mengubah bilangan bulat menjadi teks (untuk perataan kolom tabel)
 string angka(int n) {
@@ -380,6 +392,26 @@ bool insertChild(adrAnime P, adrEpisode C) {
         Q->prev = C;
     }
 
+    syncStatus(P);
+    return true;
+}
+
+// menghapus satu episode dari anime P, lalu status My List disesuaikan lagi
+bool deleteChild(adrAnime P, adrEpisode C) {
+    if (P == NULL || C == NULL || P->child.first == NULL) {
+        return false;
+    }
+    if (C->prev == NULL) {          // C episode pertama (atau satu-satunya)
+        P->child.first = C->next;
+    } else {
+        C->prev->next = C->next;
+    }
+    if (C->next == NULL) {          // C episode terakhir (atau satu-satunya)
+        P->child.last = C->prev;
+    } else {
+        C->next->prev = C->prev;
+    }
+    delete C;
     syncStatus(P);
     return true;
 }

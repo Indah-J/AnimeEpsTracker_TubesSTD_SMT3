@@ -123,6 +123,7 @@ adrEpisode findChild(adrAnime P, int season, int nomor);
 int hitungEpisode(adrAnime P);
 int hitungDitonton(adrAnime P);
 bool insertChild(adrAnime P, adrEpisode C);
+bool deleteChild(adrAnime P, adrEpisode C); //buat delete episode
 void setTonton(adrAnime P, adrEpisode C, int rating);
 
 // bagian D: child review
