@@ -81,9 +81,9 @@ string kanan(string s, int lebar) {
     return s;
 }
 
-// mencetak garis sepanjang 76 karakter
+// mencetak garis sepanjang 87 karakter
 void garis(char c) {
-    for (int i = 0; i < 76; i++) {
+    for (int i = 0; i < 87; i++) {
         cout << c;
     }
     cout << endl;
@@ -595,18 +595,28 @@ string scoreTabel(adrAnime P) {
     return skorTeks(skorReview(P));
 }
 
-void cetakHeaderAnime() {
-    cout << kanan("No", 3) << "  " << "F" << "  " << kiri("Judul", 24) << "  " << kiri("Tipe", 7) << "  "
+void cetakHeaderAnime(bool denganUrutan) {
+    cout << kanan("No", 3) << "  ";
+    if (denganUrutan) {
+        cout << kanan("No Anime", 8) << "  ";
+    }
+    cout << "F" << "  " << kiri("Judul", 24) << "  " << kiri("Tipe", 7) << "  "
          << kiri("Thn", 4) << "  " << kanan("Eps", 4) << "  " << kanan("Score", 5) << "  " << "Status" << endl;
     garis('-');
 }
 
-void cetakBarisAnime(adrAnime P, int no) {
+
+void cetakBarisAnime(adrAnime P, int noAnime, int urutan) {
     string fav = " ";
     if (P->info.favorit) {
         fav = "*";
     }
-    cout << kanan(angka(no), 3) << "  " << fav << "  " << kiri(P->info.judul, 24) << "  "
+    if (urutan == 0) {
+        cout << kanan(angka(noAnime), 3) << "  ";
+    } else {
+        cout << kanan(angka(urutan), 3) << "  " << kanan(angka(noAnime), 8) << "  ";
+    }
+    cout << fav << "  " << kiri(P->info.judul, 24) << "  "
          << kiri(P->info.tipe, 7) << "  " << kiri(angka(P->info.tahun), 4) << "  "
          << kanan(epsTeks(P), 4) << "  " << kanan(scoreTabel(P), 5) << "  " << P->info.statusList << endl;
 }
@@ -618,11 +628,11 @@ void printParent(ListAnime L) {
         pesanInfo("Data anime masih kosong.");
         return;
     }
-    cetakHeaderAnime();
+    cetakHeaderAnime(false);
     int no = 1;
     adrAnime P = L.first;
     while (P != NULL) {
-        cetakBarisAnime(P, no);
+        cetakBarisAnime(P, no, 0);
         P = P->next;
         no++;
     }
@@ -648,18 +658,18 @@ bool cocok(adrAnime P, int mode, string kata) {
 }
 
 // menampilkan anime yang cocok. mode: 1 judul, 2 genre, 3 status My List, 4 favorit.
-// mengembalikan jumlah anime yang ditemukan. Nomor di tabel = urutan di daftar utama.
+// mengembalikan jumlah anime yang ditemukan. "No" = urutan hasil, "No Anime" = nomor di daftar utama.
 int printFilter(ListAnime L, int mode, string kata) {
     int ketemu = 0;
     int no = 1;
     adrAnime P = L.first;
     while (P != NULL) {
         if (cocok(P, mode, kata)) {
-            if (ketemu == 0) {
-                cetakHeaderAnime();
-            }
-            cetakBarisAnime(P, no);
             ketemu++;
+            if (ketemu == 1) {
+                cetakHeaderAnime(true);
+            }
+            cetakBarisAnime(P, no, ketemu);   // no = nomor di daftar utama, ketemu = urutan hasil
         }
         P = P->next;
         no++;
@@ -668,7 +678,7 @@ int printFilter(ListAnime L, int mode, string kata) {
         pesanInfo("Tidak ada anime yang cocok.");
     } else {
         garis('-');
-        cout << "  Ditemukan " << ketemu << " anime." << endl;
+       cout << "  Ditemukan " << ketemu << " anime." << endl;
     }
     return ketemu;
 }
@@ -699,6 +709,37 @@ void printChild(adrAnime P) {
     garis('-');
     cout << "  Tercatat " << hitungEpisode(P) << " dari " << epsTeks(P) << " episode, "
          << hitungDitonton(P) << " sudah ditonton." << endl;
+}
+
+// nomor episode terbesar yang tercatat pada season tertentu; 0 bila season itu belum punya episode
+int nomorTerakhir(adrAnime P, int season) {
+    int terbesar = 0;
+    adrEpisode C = P->child.first;
+    while (C != NULL) {
+        if (C->info.season == season && C->info.nomor > terbesar) {
+            terbesar = C->info.nomor;
+        }
+        C = C->next;
+    }
+    return terbesar;
+}
+
+// halaman detail satu episode hasil pencarian
+void printDetailEpisode(adrAnime P, adrEpisode C) {
+    judulLayar("DETAIL EPISODE : " + P->info.judul);
+    cetakInfo("Season", angka(C->info.season));
+    cetakInfo("Nomor episode", angka(C->info.nomor));
+    cetakInfo("Judul episode", C->info.judul);
+    if (C->info.ditonton) {
+        cetakInfo("Status", "Sudah ditonton");
+    } else {
+        cetakInfo("Status", "Belum ditonton");
+    }
+    if (C->info.rating > 0) {
+        cetakInfo("Rating", angka(C->info.rating) + "/10");
+    } else {
+        cetakInfo("Rating", "-");
+    }
 }
 
 // menampilkan seluruh struktur: setiap anime beserta episodenya

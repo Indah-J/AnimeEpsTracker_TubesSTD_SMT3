@@ -338,6 +338,40 @@ void aksiTambahEpisode(adrAnime P) {
     }
 }
 
+// mencari satu episode milik anime P dengan findChild, lalu menampilkan detailnya
+void aksiCariEpisode(adrAnime P) {
+    if (P->child.first == NULL) {
+        pesanInfo("Anime ini belum punya episode.");
+        return;
+    }
+    int season = 1;
+    if (P->info.jumlahSeason > 1) {
+        season = bacaInt("  Season (0 = batal): ", 0, P->info.jumlahSeason);
+        if (season == 0) {
+            return;
+        }
+    }
+    int nomor = bacaInt("  Nomor episode (0 = batal): ", 0, 9999);
+    if (nomor == 0) {
+        return;
+    }
+
+    adrEpisode C = findChild(P, season, nomor);
+    if (C != NULL) {
+        printDetailEpisode(P, C);
+        return;
+    }
+
+    int terakhir = nomorTerakhir(P, season);
+    if (terakhir == 0) {
+        pesanGalat("Season " + angka(season) + " belum punya episode.");
+    } else if (nomor > terakhir) {
+        pesanGalat(P->info.judul + " yang tersedia hanya sampai episode " + angka(terakhir) + ".");
+    } else {
+        pesanGalat("Episode " + angka(nomor) + " tidak ditemukan.");
+    }
+}
+
 void aksiTandaiTonton(adrAnime P) {
     adrEpisode C = pilihEpisode(P);
     if (C == NULL) {
@@ -441,8 +475,9 @@ void menuDetail(ListAnime L, adrAnime P) {
         cout << "  3. Hapus episode" << endl;
         cout << "  4. Review" << endl;
         cout << "  5. Tambah / hapus dari favorit" << endl;
+        cout << "  6. Cari episode" << endl;
         cout << "  0. Kembali" << endl;
-        pilihan = bacaInt("  Pilih menu: ", 0, 5);
+        pilihan = bacaInt("  Pilih menu: ", 0, 6);
 
         if (pilihan == 1) {
             aksiTandaiTonton(P);
@@ -462,6 +497,9 @@ void menuDetail(ListAnime L, adrAnime P) {
             } else {
                 pesanOK("Dihapus dari favorit.");
             }
+            jeda();
+       } else if (pilihan == 6) {
+            aksiCariEpisode(P);
             jeda();
         }
     }

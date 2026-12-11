@@ -142,12 +142,15 @@ int hitungStatus(ListAnime L, string status);
 int hitungFavorit(ListAnime L);
 
 // bagian F: tampilan
+int nomorTerakhir(adrAnime P, int season);
+void printDetailEpisode(adrAnime P, adrEpisode C);
 string epsTeks(adrAnime P);
 string scoreTabel(adrAnime P);
-void cetakHeaderAnime();
-void cetakBarisAnime(adrAnime P, int no);
+void cetakHeaderAnime(bool denganUrutan);
+void cetakBarisAnime(adrAnime P, int noAnime, int urutan);
 void printParent(ListAnime L);
 bool cocok(adrAnime P, int mode, string kata);
+
 int printFilter(ListAnime L, int mode, string kata);
 void printChild(adrAnime P);
 void printAll(ListAnime L);
