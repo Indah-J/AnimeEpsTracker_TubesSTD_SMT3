@@ -2,8 +2,6 @@
 #define ANIME_H
 
 #include <iostream>
-#include <string>
-#include <cstddef>
 using namespace std;
 
 // ======================= STRUKTUR INFORMASI =======================
