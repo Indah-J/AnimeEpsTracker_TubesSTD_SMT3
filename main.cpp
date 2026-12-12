@@ -338,6 +338,40 @@ void aksiTambahEpisode(adrAnime P) {
     }
 }
 
+// mencari satu episode milik anime P dengan findChild, lalu menampilkan detailnya
+void aksiCariEpisode(adrAnime P) {
+    if (P->child.first == NULL) {
+        pesanInfo("Anime ini belum punya episode.");
+        return;
+    }
+    int season = 1;
+    if (P->info.jumlahSeason > 1) {
+        season = bacaInt("  Season (0 = batal): ", 0, P->info.jumlahSeason);
+        if (season == 0) {
+            return;
+        }
+    }
+    int nomor = bacaInt("  Nomor episode (0 = batal): ", 0, 9999);
+    if (nomor == 0) {
+        return;
+    }
+
+    adrEpisode C = findChild(P, season, nomor);
+    if (C != NULL) {
+        printDetailEpisode(P, C);
+        return;
+    }
+
+    int terakhir = nomorTerakhir(P, season);
+    if (terakhir == 0) {
+        pesanGalat("Season " + angka(season) + " belum punya episode.");
+    } else if (nomor > terakhir) {
+        pesanGalat(P->info.judul + " yang tersedia hanya sampai episode " + angka(terakhir) + ".");
+    } else {
+        pesanGalat("Episode " + angka(nomor) + " tidak ditemukan.");
+    }
+}
+
 void aksiTandaiTonton(adrAnime P) {
     adrEpisode C = pilihEpisode(P);
     if (C == NULL) {
@@ -352,6 +386,22 @@ void aksiTandaiTonton(adrAnime P) {
     setTonton(P, C, rating);
     pesanOK("Episode ditandai sudah ditonton.");
     laporStatus(P, lama);
+}
+
+void aksiHapusEpisode(adrAnime P) {
+    adrEpisode C = pilihEpisode(P);
+    if (C == NULL) {
+        return;
+    }
+    string judul = C->info.judul;
+    if (bacaYaTidak("  Hapus episode \"" + judul + "\"? (y/n): ")) {
+        string lama = P->info.statusList;
+        deleteChild(P, C);
+        pesanOK("Episode \"" + judul + "\" dihapus.");
+        laporStatus(P, lama);
+    } else {
+        pesanInfo("Dibatalkan.");
+    }
 }
 
 // ======================= BAGIAN E : CHILD REVIEW =======================
@@ -422,10 +472,12 @@ void menuDetail(ListAnime L, adrAnime P) {
         cout << endl;
         cout << "  1. Tandai episode sudah ditonton (beri rating)" << endl;
         cout << "  2. Tambah episode" << endl;
-        cout << "  3. Review" << endl;
-        cout << "  4. Tambah / hapus dari favorit" << endl;
+        cout << "  3. Hapus episode" << endl;
+        cout << "  4. Review" << endl;
+        cout << "  5. Tambah / hapus dari favorit" << endl;
+        cout << "  6. Cari episode" << endl;
         cout << "  0. Kembali" << endl;
-        pilihan = bacaInt("  Pilih menu: ", 0, 4);
+        pilihan = bacaInt("  Pilih menu: ", 0, 6);
 
         if (pilihan == 1) {
             aksiTandaiTonton(P);
@@ -434,14 +486,20 @@ void menuDetail(ListAnime L, adrAnime P) {
             aksiTambahEpisode(P);
             jeda();
         } else if (pilihan == 3) {
-            menuReview(P);
+            aksiHapusEpisode(P);
+            jeda();
         } else if (pilihan == 4) {
+            menuReview(P);
+        } else if (pilihan == 5) {
             P->info.favorit = !P->info.favorit;
             if (P->info.favorit) {
                 pesanOK("Ditambahkan ke favorit.");
             } else {
                 pesanOK("Dihapus dari favorit.");
             }
+            jeda();
+       } else if (pilihan == 6) {
+            aksiCariEpisode(P);
             jeda();
         }
     }
