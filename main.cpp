@@ -1,7 +1,7 @@
 #include "anime.h"
 
-string gUsername = "saya";   // nama pengguna yang dipakai saat menulis review
-bool gHabis = false;         // menjadi true bila input sudah habis (misal Ctrl+D), agar tidak berputar terus
+string gUsername = "saya";   //nama pengguna yang dipakai saat menulis review
+bool gHabis = false;         //akan jadi true kalau input sudah habis (contoh Ctrl+D), agar tidak berputar terus
 
 // ======================= BAGIAN A : INPUT =======================
 
