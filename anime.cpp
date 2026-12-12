@@ -678,7 +678,7 @@ int printFilter(ListAnime L, int mode, string kata) {
         pesanInfo("Tidak ada anime yang cocok.");
     } else {
         garis('-');
-       cout << "  Ditemukan " << ketemu << " anime." << endl;
+        cout << "  Ditemukan " << ketemu << " anime." << endl;
     }
     return ketemu;
 }
@@ -1056,8 +1056,7 @@ void isiDataContoh(ListAnime &L) {
     tambahReview(P, "dimas", 9, "Makin seru di tengah.");
 
     P = tambahAnime(L, "Cowboy Bebop", "-", "TV", 3, "Finished", 1998,
-                    "Bandai Visual, Sun
-                    ", "Sunrise", "Action, Adventure, Sci-Fi", 24, "R-17+",
+                    "Bandai Visual, Sunrise", "Sunrise", "Action, Adventure, Sci-Fi", 24, "R-17+",
                     "Para pemburu hadiah di luar angkasa mengejar buronan sambil menghadapi masa lalu masing-masing.");
     tambahEpisode(P, 1, "Asteroid Blues", 9, true);
     tambahEpisode(P, 2, "Stray Dog Strut", 9, true);

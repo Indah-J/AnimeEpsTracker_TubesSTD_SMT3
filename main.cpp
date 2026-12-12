@@ -1,7 +1,7 @@
 #include "anime.h"
 
-string gUsername = "saya";   //nama pengguna yang dipakai saat menulis review
-bool gHabis = false;         //akan jadi true kalau input sudah habis (contoh Ctrl+D), agar tidak berputar terus
+string gUsername = "saya";   // nama pengguna yang dipakai saat menulis review
+bool gHabis = false;         // menjadi true bila input sudah habis (misal Ctrl+D), agar tidak berputar terus
 
 // ======================= BAGIAN A : INPUT =======================
 
@@ -388,6 +388,7 @@ void aksiTandaiTonton(adrAnime P) {
     laporStatus(P, lama);
 }
 
+// menghapus satu episode setelah konfirmasi y/n; status My List ikut dihitung ulang oleh deleteChild
 void aksiHapusEpisode(adrAnime P) {
     adrEpisode C = pilihEpisode(P);
     if (C == NULL) {
@@ -498,7 +499,7 @@ void menuDetail(ListAnime L, adrAnime P) {
                 pesanOK("Dihapus dari favorit.");
             }
             jeda();
-       } else if (pilihan == 6) {
+        } else if (pilihan == 6) {
             aksiCariEpisode(P);
             jeda();
         }
